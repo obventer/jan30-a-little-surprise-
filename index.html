@@ -234,5 +234,25 @@ if (new Date() >= birthday) {
   document.getElementById("birthdaySurprise").style.display = "block";
 }
 </script>
+<section id="nextSurprises" style="text-align:center;padding:25px;color:#a66b85;">
+  <h2>More little surprises ♡</h2>
+
+  <button onclick="showSurprise(1)">A little memory 🌷</button>
+  <button onclick="showSurprise(2)">Something special 💌</button>
+  <button onclick="showSurprise(3)">A birthday wish 🎂</button>
+
+  <div id="surpriseBox" style="margin-top:25px;font-size:18px;"></div>
+</section>
+
+<script>
+function showSurprise(n) {
+  const messages = {
+    1: "Every little memory with you is special. ♡",
+    2: "You make ordinary days feel a little brighter. 🌷",
+    3: "Happy Birthday, Adri! May your day be beautiful. 🎂✨"
+  };
+  document.getElementById("surpriseBox").innerHTML = messages[n];
+}
+</script>
 </section></body>
 </html>
