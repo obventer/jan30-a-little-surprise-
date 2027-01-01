@@ -222,5 +222,17 @@ setInterval(createHeart, 900);
     </div>
     
   </div>
+<div id="birthdaySurprise" style="display:none; text-align:center; padding:25px;">
+  <h1>🎉 Happy Birthday, Adri! 🎂</h1>
+  <p>Today is all about you. Keep smiling! ♡</p>
+  <div style="font-size:45px;">🌷💗✨</div>
+</div>
+
+<script>
+const birthday = new Date("2027-01-30T00:00:00+05:30");
+if (new Date() >= birthday) {
+  document.getElementById("birthdaySurprise").style.display = "block";
+}
+</script>
 </section></body>
 </html>
