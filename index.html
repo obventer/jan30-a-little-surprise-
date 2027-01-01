@@ -97,6 +97,19 @@ footer {
   color: #a78b9a;
   margin-top: 30px;
 }
+.page {
+display:none;
+min-height:100vh;
+padding:35px 20px;
+box-sizing:border-box;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+.page.active {
+display:flex;
+  }
 </style>
 </head>
 
@@ -207,77 +220,37 @@ setInterval(createHeart, 900);
     <div>
       <img src="Snapchat-1058514983.jpg" style="width:100%; border-radius:15px;">
       <p>Memory 02 ♡</p>
-    </div>
-    <div>
-      <img src="Snapchat-1322208537.jpg" style="width:100%; border-radius:15px;">
-      <p>Memory 03 ♡</p>
-    </div>
-    <div>
-      <img src="Snapchat-192089422.jpg" style="width:100%; border-radius:15px;">
-      <p>Memory 04 ♡</p>
-    </div>
-    <div>
-      <img src="Snapchat-474562980.jpg" style="width:100%; border-radius:15px;">
-      <p>Memory 05 ♡</p>
-    </div>
-    
-  </div>
-<div id="birthdaySurprise" style="display:none; text-align:center; padding:25px;">
-  <h1>🎉 Happy Birthday, Adri! 🎂</h1>
-  <p>Today is all about you. Keep smiling! ♡</p>
-  <div style="font-size:45px;">🌷💗✨</div>
+<div class="page active" id="p1">
+<h1>Hey, Adri! 🌷</h1>
+<button onclick="showPage(2)">Open your surprise ♡</button>
+</div>
+
+<div class="page" id="p2">
+<h1>A letter for you 💌</h1>
+<p>You make ordinary days special. I hope you always stay happy and keep smiling. ♡</p>
+<button onclick="showPage(3)">Next ↓</button>
+</div>
+
+<div class="page" id="p3">
+<h1>Our little memories 📸</h1>
+<img src="IMG_20260920_171918.jpg">
+<img src="Snapchat-1058514983.jpg">
+<img src="Snapchat-1322208537.jpg">
+<img src="Snapchat-192089422.jpg">
+<img src="Snapchat-474562980.jpg">
+<button onclick="showPage(4)">Next ↓</button>
+</div>
+
+<div class="page" id="p4">
+<h1>Happy Birthday, Adri! 🎂</h1>
+<p>May your every dream come true. Keep smiling! 💗</p>
+<div style="font-size:55px">🌷🎂🎉💖✨</div>
 </div>
 
 <script>
-const birthday = new Date("2027-01-30T00:00:00+05:30");
-if (new Date() >= birthday) {
-  document.getElementById("birthdaySurprise").style.display = "block";
+function showPage(n) {
+document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+document.getElementById('p'+n).classList.add('active');
 }
 </script>
-<section id="nextSurprises" style="text-align:center;padding:25px;color:#a66b85;">
-<section id="journey" style="text-align:center;padding:25px;color:#a66b85;">
-  <div id="step1">
-    <h2>A little surprise ♡</h2>
-    <button onclick="nextStep(2)">Open 💌</button>
-  </div>
-
-  <div id="step2" style="display:none;">
-    <h2>For my Adri 💗</h2>
-    <p>You make ordinary days special. I hope you always stay happy and keep smiling. ♡</p>
-    <button onclick="nextStep(3)">Next ↓</button>
-  </div>
-
-  <div id="step3" style="display:none;">
-    <h2>Our memories 🌷</h2>
-    <img src="IMG_20260920_171918.jpg" width="90%">
-    <img src="Snapchat-1058514983.jpg" width="90%">
-    <img src="Snapchat-1322208537.jpg" width="90%">
-    <img src="Snapchat-192089422.jpg" width="90%">
-    <img src="Snapchat-474562980.jpg" width="90%">
-    <button onclick="nextStep(4)">Next ↓</button>
-  </div>
-
-  <div id="step4" style="display:none;">
-    <h2>One special wish ✨</h2>
-    <p>May every day bring you happiness and beautiful moments. ♡</p>
-    <button onclick="nextStep(5)">Final surprise ↓</button>
-  </div>
-
-  <div id="step5" style="display:none;">
-    <h1>Happy Birthday, Adri! 🎂</h1>
-    <p>Keep shining, always! 💗</p>
-    <div style="font-size:45px;">🌷🎉💖✨</div>
-  </div>
-</section>
-
-<script>
-function nextStep(n) {
-  for(let i=1;i<=5;i++){
-    document.getElementById("step"+i).style.display="none";
-  }
-  document.getElementById("step"+n).style.display="block";
-}
-</script>
-  <!-- birthday journey updated -->
-</section></body>
 </html>
