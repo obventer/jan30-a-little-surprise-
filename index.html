@@ -245,13 +245,49 @@ if (new Date() >= birthday) {
 </section>
 
 <script>
-function showSurprise(n) {
-  const messages = {
-    1: "Every little memory with you is special. ♡",
-    2: "You make ordinary days feel a little brighter. 🌷",
-    3: "Happy Birthday, Adri! May your day be beautiful. 🎂✨"
-  };
-  document.getElementById("surpriseBox").innerHTML = messages[n];
+<div id="journey" style="text-align:center;padding:25px;color:#a66b85;">
+  <div id="step1">
+    <h2>A little surprise for you ♡</h2>
+    <button onclick="nextStep(2)">Open your letter 💌</button>
+  </div>
+
+  <div id="step2" style="display:none;">
+    <h2>A letter for Adri 💗</h2>
+    <p>You make ordinary days feel special. I hope your birthday brings you endless happiness. Always keep smiling. ♡</p>
+    <button onclick="nextStep(3)">Next →</button>
+  </div>
+
+  <div id="step3" style="display:none;">
+    <h2>Our little memories 🌷</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <img src="IMG_20260920_171918.jpg" style="width:100%;border-radius:12px;">
+      <img src="Snapchat-1058514983.jpg" style="width:100%;border-radius:12px;">
+      <img src="Snapchat-1322208537.jpg" style="width:100%;border-radius:12px;">
+      <img src="Snapchat-192089422.jpg" style="width:100%;border-radius:12px;">
+      <img src="Snapchat-474562980.jpg" style="width:100%;border-radius:12px;">
+    </div>
+    <button onclick="nextStep(4)">Next →</button>
+  </div>
+
+  <div id="step4" style="display:none;">
+    <h2>One little wish ✨</h2>
+    <p>May your life always be filled with happiness, beautiful moments and reasons to smile. ♡</p>
+    <button onclick="nextStep(5)">Final surprise 🎁</button>
+  </div>
+
+  <div id="step5" style="display:none;">
+    <h1>Happy Birthday, Adri! 🎂</h1>
+    <p>You deserve all the happiness in the world. 💗</p>
+    <div style="font-size:45px;">🌷🎉💖✨</div>
+  </div>
+</div>
+
+<script>
+function nextStep(n) {
+  for(let i=1;i<=5;i++){
+    document.getElementById("step"+i).style.display="none";
+  }
+  document.getElementById("step"+n).style.display="block";
 }
 </script>
 </section></body>
